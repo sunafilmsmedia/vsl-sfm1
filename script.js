@@ -54,6 +54,34 @@
     };
   }
 
+  // Lead Meta envoyé navigateur (Pixel) + serveur (CAPI) avec le même eventId → dédupliqué.
+  function trackLead(payload, fb) {
+    try {
+      var eventId = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : Date.now() + '-' + Math.random().toString(36).slice(2);
+      var parts = (payload.nom || '').trim().split(/\s+/);
+
+      if (typeof fbq !== 'undefined') fbq('track', 'Lead', {}, { eventID: eventId });
+
+      fetch('/api/meta-capi', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        keepalive: true,
+        body: JSON.stringify({
+          eventId: eventId,
+          url: location.href,
+          email: payload.courriel,
+          phone: payload.telephone,
+          firstName: parts[0] || '',
+          lastName: parts.slice(1).join(' '),
+          fbp: fb.fbp,
+          fbc: fb.fbc,
+        }),
+      }).catch(function () { /* la CAPI ne doit jamais bloquer le tunnel */ });
+    } catch (e) { /* idem */ }
+  }
+
   // Ouvre / ferme la modal du formulaire d'application
   function openApplyModal() {
     if (!applyModal) return;
@@ -310,7 +338,7 @@
           return res.json();
         })
         .then(() => {
-          if (typeof fbq !== 'undefined') fbq('track', 'Lead');
+          trackLead(payload, fb);
           track('lead_submitted', 'lead', 'yes');
           // Redirige vers la page /rdv (vidéo + calendrier), en passant les infos pour pré-remplir
           var qp = new URLSearchParams();
