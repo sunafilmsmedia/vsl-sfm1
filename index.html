@@ -19,6 +19,11 @@
   <link rel="dns-prefetch" href="https://fast.wistia.com" />
   <link rel="preconnect" href="https://miro.com" />
 
+  <!-- Playfair Display italique — accent de marque (cohérent avec sunafilmsmedia.com) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet" />
+
   <!-- Fonts self-hostées -->
   <link rel="preload" href="/assets/fonts/inter-900.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
@@ -36,17 +41,18 @@
 /* ============================================================= */
 
 :root {
-  --bg:          #050505;
-  --surface:     #101010;
+  --bg:          #FFFFFF;
+  --surface:     #F6F4F0;
+  --ink:         #0A0A0A;
   --brand:       #FF5F00;
   --brand-dark:  #E85400;
-  --text:        #FFFFFF;
-  --text-muted:  rgba(255,255,255,0.65);
-  --text-dim:    rgba(255,255,255,0.45);
-  --border:      rgba(255,255,255,0.06);
-  --success:     #22c55e;
-  --success-lt:  #6EE7B7;
-  --danger:      #FCA5A5;
+  --text:        #171410;
+  --text-muted:  rgba(23,20,16,0.68);
+  --text-dim:    rgba(23,20,16,0.46);
+  --border:      rgba(23,20,16,0.10);
+  --success:     #15803D;
+  --success-lt:  #15803D;
+  --danger:      #B91C1C;
 }
 
 /* ---------- Reset ---------- */
@@ -179,7 +185,7 @@ a { color: inherit; text-decoration: none; }
   border-radius: 999px;
   background: rgba(255,95,0,0.1);
   border: 1px solid rgba(255,95,0,0.35);
-  color: #fff;
+  color: var(--text);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -204,6 +210,14 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.05;
   letter-spacing: -0.035em;
   margin-bottom: 14px;
+}
+
+.lp-hero__title-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--brand);
+  letter-spacing: -0.015em;
 }
 
 .lp-hero__title-accent {
@@ -245,7 +259,7 @@ a { color: inherit; text-decoration: none; }
   font-style: italic;
   color: var(--text-dim);
 }
-.lp-hero__reassure strong { color: #fff; font-style: normal; }
+.lp-hero__reassure strong { color: var(--text); font-style: normal; }
 
 /* Ligne de confiance sous le sous-titre */
 .lp-hero__trust {
@@ -254,7 +268,7 @@ a { color: inherit; text-decoration: none; }
   color: var(--text-dim);
   letter-spacing: 0.01em;
 }
-.lp-hero__trust strong { color: #fff; }
+.lp-hero__trust strong { color: var(--text); }
 
 .lp-hero__guarantee {
   font-size: clamp(15px, 2vw, 20px);
@@ -274,7 +288,7 @@ a { color: inherit; text-decoration: none; }
 .lp-hero__vsl-text {
   font-size: clamp(15px, 2.2vw, 19px);
   font-weight: 800;
-  color: #fff;
+  color: var(--text);
   letter-spacing: -0.01em;
 }
 .lp-hero__vsl-arrow {
@@ -464,6 +478,19 @@ a { color: inherit; text-decoration: none; }
   50%      { transform: scale(1.06); box-shadow: 0 16px 42px rgba(255,95,0,0.6); }
 }
 
+/* ---------- Graphique de marché décoratif (arrière-plan fixe, pleine page) ---------- */
+.lp-bg-market {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.09;
+  pointer-events: none;
+}
+.lp-bg-market svg { width: 100%; height: 100%; }
+@media (max-width: 760px) {
+  .lp-bg-market { opacity: 0.07; }
+}
+
 /* ---------- Trajectoire "condor" ---------- */
 .lp-bg-trajectory {
   position: absolute;
@@ -486,7 +513,7 @@ a { color: inherit; text-decoration: none; }
 .lp-bg-trajectory__bird {
   position: absolute; top: 10%; right: 6%;
   width: 90px; opacity: 0;
-  filter: brightness(0) invert(1);
+  filter: brightness(0);
   animation: bird-in 1.8s ease-out 3.6s forwards, bird-float 5s ease-in-out 3.6s infinite;
 }
 
@@ -504,7 +531,19 @@ a { color: inherit; text-decoration: none; }
 /* ============================================================= */
 /* SECTION 2 — LOGOS marquee                                    */
 /* ============================================================= */
-.lp-logos { padding: 60px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+/* Îlot sombre volontaire : les logos clients sont pré-normalisés en blanc sur transparent (voir plus bas),
+   donc cette section garde un fond sombre même si le reste de la page est passé en blanc. */
+.lp-logos {
+  padding: 60px 0;
+  background: var(--ink);
+  color: #fff;
+  --text: #FFFFFF;
+  --text-muted: rgba(255,255,255,0.65);
+  --text-dim: rgba(255,255,255,0.45);
+  --border: rgba(255,255,255,0.08);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
 .lp-logos__headline {
   text-align: center;
   font-size: clamp(20px, 2.8vw, 28px);
@@ -619,7 +658,7 @@ a { color: inherit; text-decoration: none; }
 .lp-apply__progress {
   height: 5px;
   border-radius: 999px;
-  background: rgba(255,255,255,0.08);
+  background: rgba(23,20,16,0.08);
   overflow: hidden;
   margin-bottom: 8px;
 }
@@ -650,17 +689,17 @@ a { color: inherit; text-decoration: none; }
   display: block;
   font-size: clamp(17px, 2.4vw, 21px);
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
   margin-bottom: 16px;
   letter-spacing: -0.01em;
 }
 .lp-apply__step input:not([type=hidden]) {
   width: 100%;
-  background: #050505;
-  border: 1px solid rgba(255,255,255,0.1);
+  background: #FFFFFF;
+  border: 1px solid rgba(23,20,16,0.14);
   border-radius: 10px;
   padding: 15px 16px;
-  color: #fff;
+  color: var(--text);
   font-family: inherit;
   font-size: 16px;
   margin-bottom: 18px;
@@ -684,7 +723,7 @@ a { color: inherit; text-decoration: none; }
   padding: 8px 4px;
   transition: color 0.2s;
 }
-.lp-apply__back:hover { color: #fff; }
+.lp-apply__back:hover { color: var(--text); }
 
 /* Choix (domaine) */
 .lp-apply__choices { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
@@ -692,11 +731,11 @@ a { color: inherit; text-decoration: none; }
 .lp-apply__choice {
   width: 100%;
   text-align: left;
-  background: #050505;
-  border: 1px solid rgba(255,255,255,0.12);
+  background: #FFFFFF;
+  border: 1px solid rgba(23,20,16,0.16);
   border-radius: 12px;
   padding: 15px 18px;
-  color: #fff;
+  color: var(--text);
   font-family: inherit;
   font-size: 15px;
   font-weight: 600;
@@ -763,7 +802,7 @@ a { color: inherit; text-decoration: none; }
 .lp-icard {
   flex: 0 0 268px;
   scroll-snap-align: center;
-  background: rgba(255,255,255,0.04);
+  background: var(--surface);
   border: 1px solid rgba(255,95,0,0.28);
   border-radius: 18px;
   padding: 28px 24px 26px;
@@ -783,7 +822,7 @@ a { color: inherit; text-decoration: none; }
   margin-bottom: 16px;
 }
 .lp-icard__body { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
-.lp-icard__name { font-size: 18px; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
+.lp-icard__name { font-size: 18px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
 .lp-icard__metric {
   font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--text-dim);
@@ -792,11 +831,11 @@ a { color: inherit; text-decoration: none; }
   display: flex; align-items: baseline; justify-content: center;
   gap: 10px; margin: 8px 0 4px;
 }
-.lp-icard__from { font-size: 26px; color: rgba(255,255,255,0.4); font-weight: 700; }
+.lp-icard__from { font-size: 26px; color: rgba(23,20,16,0.35); font-weight: 700; }
 .lp-icard__arrow { font-size: 20px; color: var(--brand); }
-.lp-icard__to { font-size: 46px; font-weight: 900; color: #fff; letter-spacing: -0.03em; line-height: 1; }
+.lp-icard__to { font-size: 46px; font-weight: 900; color: var(--text); letter-spacing: -0.03em; line-height: 1; }
 .lp-icard__single {
-  font-size: 52px; font-weight: 900; color: #fff;
+  font-size: 52px; font-weight: 900; color: var(--text);
   letter-spacing: -0.03em; line-height: 1; margin: 10px 0 4px;
 }
 .lp-icard__pct {
@@ -824,12 +863,13 @@ a { color: inherit; text-decoration: none; }
   background: rgba(255,95,0,0.16); border: 2px solid rgba(255,95,0,0.5);
 }
 
-/* Carte à logo (au lieu d'un portrait) — logos déjà blancs sur transparent */
+/* Carte à logo (au lieu d'un portrait) — logos déjà blancs sur transparent :
+   la puce garde un fond sombre pour rester visible même sur une carte claire. */
 .lp-icard__logo {
   width: 100%; height: 72px; min-height: 72px;
   display: flex; align-items: center; justify-content: center;
   padding: 8px 14px; margin-bottom: 16px;
-  background: rgba(255,255,255,0.05);
+  background: var(--ink);
   border: 1px solid rgba(255,95,0,0.35);
   border-radius: 14px;
 }
@@ -845,21 +885,21 @@ a { color: inherit; text-decoration: none; }
 .lp-datepick { padding: 40px 0 6px; }
 .lp-datepick__card {
   max-width: 384px; margin: 0 auto;
-  background: rgba(255,255,255,0.04);
+  background: var(--surface);
   border: 1px solid rgba(255,95,0,0.28);
   border-radius: 18px;
   padding: 22px 20px 24px;
   text-align: center;
 }
-.lp-datepick__title { font-size: 18px; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
+.lp-datepick__title { font-size: 18px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
 .lp-datepick__sub { font-size: 13px; color: var(--text-dim); margin: 6px 0 16px; line-height: 1.4; }
 .lp-cal__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.lp-cal__month { font-size: 14px; font-weight: 700; color: #fff; text-transform: capitalize; letter-spacing: 0.02em; }
+.lp-cal__month { font-size: 14px; font-weight: 700; color: var(--text); text-transform: capitalize; letter-spacing: 0.02em; }
 .lp-cal__nav {
   width: 32px; height: 32px; border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.14);
-  background: rgba(255,255,255,0.04);
-  color: #fff; font-size: 18px; line-height: 1; cursor: pointer;
+  border: 1px solid rgba(23,20,16,0.16);
+  background: #FFFFFF;
+  color: var(--text); font-size: 18px; line-height: 1; cursor: pointer;
   transition: background 0.2s, border-color 0.2s, opacity 0.2s;
 }
 .lp-cal__nav:hover:not([disabled]) { background: var(--brand); border-color: var(--brand); }
@@ -869,13 +909,13 @@ a { color: inherit; text-decoration: none; }
 .lp-cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
 .lp-cal__day {
   aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;
-  border: none; background: rgba(255,255,255,0.05); color: #fff;
+  border: none; background: rgba(23,20,16,0.05); color: var(--text);
   border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer;
   font-family: inherit;
   transition: background 0.15s, transform 0.15s;
 }
 .lp-cal__day:hover:not([disabled]) { background: var(--brand); transform: translateY(-1px); }
-.lp-cal__day[disabled] { color: rgba(255,255,255,0.18); cursor: default; background: transparent; }
+.lp-cal__day[disabled] { color: rgba(23,20,16,0.22); cursor: default; background: transparent; }
 .lp-cal__day--empty { background: transparent; cursor: default; }
 
 .lp-apply__chosen {
@@ -1009,7 +1049,7 @@ a { color: inherit; text-decoration: none; }
 .lp-faq { padding: 50px 0 100px; }
 .lp-faq__list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
 .lp-faq__item {
-  background: rgba(255,255,255,0.03);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
@@ -1019,7 +1059,7 @@ a { color: inherit; text-decoration: none; }
   padding: 18px 22px;
   font-weight: 700;
   font-size: 16px;
-  color: #fff;
+  color: var(--text);
   list-style: none;
   display: flex;
   align-items: center;
@@ -1082,10 +1122,12 @@ a { color: inherit; text-decoration: none; }
   max-width: 420px;
   text-align: center;
   background: rgba(20,20,20,0.95);
-  border: 1px solid var(--border);
+  border: 1px solid rgba(255,255,255,0.1);
   padding: 40px 32px;
   border-radius: 16px;
   box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+  color: #fff;
+  --text-muted: rgba(255,255,255,0.65);
 }
 .lp-booking__gate p { color: var(--text-muted); margin-bottom: 22px; }
 .lp-booking__gate-label {
@@ -1100,7 +1142,16 @@ a { color: inherit; text-decoration: none; }
 /* ============================================================= */
 /* SECTION 5 — BROKERS MURAL                                    */
 /* ============================================================= */
-.lp-brokers { padding: 100px 0; }
+/* Îlot sombre volontaire (mêmes logos pré-normalisés en blanc, cf. section marquee plus haut) */
+.lp-brokers {
+  padding: 100px 0;
+  background: var(--ink);
+  color: #fff;
+  --text: #FFFFFF;
+  --text-muted: rgba(255,255,255,0.65);
+  --text-dim: rgba(255,255,255,0.45);
+  --border: rgba(255,255,255,0.08);
+}
 .lp-brokers__title {
   font-size: clamp(26px, 3.6vw, 40px);
   font-weight: 800;
@@ -1193,7 +1244,16 @@ a { color: inherit; text-decoration: none; }
 /* ============================================================= */
 /* SECTION 5B — GALERIE CLIENTS                                 */
 /* ============================================================= */
-.lp-clients { padding: 90px 0; }
+/* Îlot sombre volontaire (galerie réutilise les mêmes logos pré-normalisés en blanc) */
+.lp-clients {
+  padding: 90px 0;
+  background: var(--ink);
+  color: #fff;
+  --text: #FFFFFF;
+  --text-muted: rgba(255,255,255,0.65);
+  --text-dim: rgba(255,255,255,0.45);
+  --border: rgba(255,255,255,0.08);
+}
 .lp-clients__grid {
   display: flex;
   flex-wrap: wrap;
@@ -1245,7 +1305,7 @@ a { color: inherit; text-decoration: none; }
   margin: 0 auto;
 }
 .lp-tcard {
-  background: rgba(255,255,255,0.03);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
   overflow: hidden;
@@ -1266,7 +1326,7 @@ a { color: inherit; text-decoration: none; }
   border: 0;
 }
 .lp-tcard__body { padding: 22px; }
-.lp-tcard__name { font-size: 16px; font-weight: 800; color: #fff; }
+.lp-tcard__name { font-size: 16px; font-weight: 800; color: var(--text); }
 .lp-tcard__role { font-size: 13px; color: var(--text-dim); margin-top: 2px; }
 .lp-tcard__result {
   margin-top: 14px;
@@ -1294,7 +1354,7 @@ a { color: inherit; text-decoration: none; }
 .lp-reviews__headtext { display: flex; flex-direction: column; gap: 2px; }
 .lp-reviews__label { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; color: var(--text-muted); }
 .lp-reviews__rating { display: flex; align-items: center; gap: 10px; }
-.lp-reviews__rating strong { font-size: 30px; font-weight: 900; color: #fff; letter-spacing: -0.02em; }
+.lp-reviews__rating strong { font-size: 30px; font-weight: 900; color: var(--text); letter-spacing: -0.02em; }
 .lp-stars { display: inline-flex; gap: 2px; }
 .lp-stars svg { width: 20px; height: 20px; fill: #FBBC04; }
 .lp-reviews__count { font-size: 12px; color: var(--text-dim); }
@@ -1307,7 +1367,7 @@ a { color: inherit; text-decoration: none; }
   margin: 0 auto;
 }
 .lp-review {
-  background: rgba(255,255,255,0.03);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 22px 22px 24px;
@@ -1323,7 +1383,7 @@ a { color: inherit; text-decoration: none; }
   color: #fff; font-weight: 700; font-size: 18px;
 }
 .lp-review__top > div { flex: 1 1 auto; min-width: 0; }
-.lp-review__name { font-size: 15px; font-weight: 700; color: #fff; }
+.lp-review__name { font-size: 15px; font-weight: 700; color: var(--text); }
 .lp-review__meta { font-size: 12px; color: var(--text-dim); }
 .lp-review__gmark { width: 20px; height: 20px; flex: 0 0 auto; }
 .lp-review__stars { display: flex; align-items: center; gap: 10px; margin: 14px 0 8px; }
@@ -1366,7 +1426,7 @@ a { color: inherit; text-decoration: none; }
   font-size: clamp(16px, 2.2vw, 19px);
   color: var(--text-muted);
 }
-.lp-cta__sub strong { color: #fff; }
+.lp-cta__sub strong { color: var(--text); }
 
 /* ============================================================= */
 /* FOOTER                                                       */
@@ -1387,7 +1447,7 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   gap: 10px;
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
 }
 .lp-footer__meta { color: var(--text-dim); font-size: 14px; }
 .lp-footer__meta a:hover { color: var(--brand); }
@@ -1442,7 +1502,7 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255,255,255,0.05);
+  background: rgba(23,20,16,0.05);
   border: none;
   border-radius: 999px;
   color: var(--text-muted);
@@ -1451,7 +1511,7 @@ a { color: inherit; text-decoration: none; }
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
 }
-.lp-modal__close:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.lp-modal__close:hover { background: rgba(23,20,16,0.12); color: var(--text); }
 
 /* ---------- Form ---------- */
 .lp-form { display: flex; flex-direction: column; gap: 16px; }
@@ -1464,11 +1524,11 @@ a { color: inherit; text-decoration: none; }
 .lp-form input,
 .lp-form select {
   width: 100%;
-  background: #050505;
-  border: 1px solid rgba(255,255,255,0.1);
+  background: #FFFFFF;
+  border: 1px solid rgba(23,20,16,0.14);
   border-radius: 10px;
   padding: 13px 15px;
-  color: #fff;
+  color: var(--text);
   font-family: inherit;
   font-size: 15px;
   transition: border-color 0.2s ease;
@@ -1490,7 +1550,7 @@ a { color: inherit; text-decoration: none; }
   padding-right: 40px;
   cursor: pointer;
 }
-.lp-form select option { background: #101010; color: #fff; }
+.lp-form select option { background: #FFFFFF; color: var(--text); }
 
 .lp-form__submit { margin-top: 8px; width: 100%; }
 
@@ -1578,6 +1638,44 @@ a { color: inherit; text-decoration: none; }
   <!-- ===== /Tracking ===== -->
 </head>
 <body>
+
+  <!-- Graphique de marché décoratif, fixe en arrière-plan derrière tout le contenu -->
+  <div class="lp-bg-market" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="marketLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%"  stop-color="#B91C1C" />
+          <stop offset="38%" stop-color="#B91C1C" />
+          <stop offset="62%" stop-color="#15803D" />
+          <stop offset="100%" stop-color="#15803D" />
+        </linearGradient>
+        <linearGradient id="marketAreaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%"  stop-color="#B91C1C" stop-opacity="0.5" />
+          <stop offset="45%" stop-color="#B91C1C" stop-opacity="0.08" />
+          <stop offset="60%" stop-color="#15803D" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#15803D" stop-opacity="0.5" />
+        </linearGradient>
+      </defs>
+
+      <!-- Ligne de référence 0 % -->
+      <line x1="40" y1="430" x2="1560" y2="430" stroke="#171410" stroke-width="1.5" stroke-dasharray="3,10" />
+
+      <!-- Aire sous la courbe -->
+      <path d="M40,360 C250,470 420,620 620,600 C860,575 1000,300 1260,200 C1400,150 1500,130 1560,120 L1560,900 L40,900 Z"
+            fill="url(#marketAreaGrad)" />
+
+      <!-- Courbe du marché : baisse à gauche (rouge) -> remontée à droite (vert) -->
+      <path d="M40,360 C250,470 420,620 620,600 C860,575 1000,300 1260,200 C1400,150 1500,130 1560,120"
+            fill="none" stroke="url(#marketLineGrad)" stroke-width="6" stroke-linecap="round" />
+
+      <!-- Repères % -->
+      <text x="430" y="650" font-family="'JetBrains Mono', monospace" font-size="30" font-weight="700" fill="#B91C1C">-6,2&#37;</text>
+      <text x="1290" y="175" font-family="'JetBrains Mono', monospace" font-size="30" font-weight="700" fill="#15803D">+7,4&#37;</text>
+
+      <!-- Repère année -->
+      <text x="1430" y="95" font-family="Inter, sans-serif" font-size="34" font-weight="900" fill="#15803D">2027</text>
+    </svg>
+  </div>
 
   <!-- ============================================================= -->
   <!-- SECTION 1 — HERO + VIDÉO                                      -->
