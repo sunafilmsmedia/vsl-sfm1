@@ -186,10 +186,29 @@
     render();
   })();
 
+  // ===== Totaux live (même source unique de vérité que sunafilmsmedia.com) =====
+  var REF_DATE_MS   = new Date('2026-07-16T00:00:00-04:00').getTime();
+  var BASE_VIEWS    = 163_000_000;
+  var BASE_LEADS    = 5_000;
+  var VIEWS_PER_DAY = 112_000;
+  var LEADS_PER_DAY = 17;
+  function getCurrentTotals() {
+    var elapsedDays = Math.max(0, (Date.now() - REF_DATE_MS) / 86_400_000);
+    return {
+      views: Math.floor(BASE_VIEWS + elapsedDays * VIEWS_PER_DAY),
+      leads: Math.floor(BASE_LEADS + elapsedDays * LEADS_PER_DAY)
+    };
+  }
+
   // ===== Compteurs animés (carré métriques : vues + leads) =====
   (function initMetrics() {
     var nums = document.querySelectorAll('.lp-metric__value[data-count]');
     if (!nums.length || !('IntersectionObserver' in window)) return;
+    var live = getCurrentTotals();
+    nums.forEach(function (el) {
+      var key = el.getAttribute('data-live');
+      if (key && live[key] !== undefined) el.setAttribute('data-count', live[key]);
+    });
     var started = false;
     function animate(el) {
       var target = parseInt(el.getAttribute('data-count'), 10) || 0;
